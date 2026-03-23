@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTU Quiz Prep — Sports</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0c14;
+    --card: #111520;
+    --border: #1e2a40;
+    --orange: #f97316;
+    --orange2: #fb923c;
+    --blue: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --yellow: #facc15;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .bg-grid {
+    position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(249,115,22,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(249,115,22,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 30px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .header .badge {
+    display: inline-block;
+    background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.3);
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(26px, 6vw, 40px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .header h1 span { color: var(--orange); }
+  .header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .progress-bar-outer {
+    flex: 1;
+    height: 8px;
+    background: #1e2a40;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--orange2));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+  .score-pill {
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.25);
+    color: var(--blue);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    animation: slideIn 0.35s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .q-num {
+    background: linear-gradient(135deg, var(--orange), #dc2626);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .q-cat {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .q-text {
+    font-size: clamp(15px, 3.5vw, 18px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  /* OPTIONS */
+  .options {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .option-btn {
+    background: #0f1622;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--orange);
+    background: rgba(249,115,22,0.06);
+    transform: translateX(3px);
+  }
+  .option-btn .opt-label {
+    background: var(--border);
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .option-btn.correct {
+    border-color: var(--green);
+    background: rgba(34,197,94,0.08);
+  }
+  .option-btn.correct .opt-label {
+    background: var(--green); color: #fff;
+  }
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: rgba(239,68,68,0.08);
+  }
+  .option-btn.wrong .opt-label {
+    background: var(--red); color: #fff;
+  }
+  .option-btn.highlight {
+    border-color: var(--green);
+    background: rgba(34,197,94,0.06);
+  }
+  .option-btn:disabled { cursor: default; }
+
+  /* EXPLANATION */
+  .explanation {
+    margin-top: 16px;
+    background: #0a1020;
+    border: 1px solid #1e3050;
+    border-left: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #94a3b8;
+    animation: fadeIn 0.3s ease;
+  }
+  .explanation .exp-title {
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .explanation .correct-ans {
+    color: var(--green);
+    font-weight: 600;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* NEXT BUTTON */
+  .btn-next {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--orange), #dc2626);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-next:hover { opacity: 0.88; transform: scale(0.99); }
+
+  /* SUMMARY */
+  .summary {
+    animation: slideIn 0.4s ease;
+  }
+  .summary-header {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+  .summary-header .big-score {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .summary-header .score-label {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .summary-header .grade {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 6px 20px;
+    border-radius: 30px;
+    border: 2px solid;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .stat-box .stat-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .stat-box .stat-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .breakdown-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .breakdown-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .breakdown-item .bi-num {
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    min-width: 24px;
+  }
+  .breakdown-item .bi-text { flex: 1; line-height: 1.5; }
+  .breakdown-item .bi-icon { font-size: 16px; flex-shrink: 0; }
+  .btn-restart {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    background: var(--card);
+    border: 2px solid var(--orange);
+    border-radius: 10px;
+    color: var(--orange);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-restart:hover { background: rgba(249,115,22,0.1); }
+
+  /* START SCREEN */
+  .start-screen {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    animation: slideIn 0.4s ease;
+  }
+  .start-screen .icon { font-size: 48px; margin-bottom: 16px; }
+  .start-screen h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .start-screen p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .info-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .chip {
+    background: rgba(249,115,22,0.1);
+    border: 1px solid rgba(249,115,22,0.25);
+    color: var(--orange2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .btn-start {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--orange), #dc2626);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 16px 48px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-start:hover { opacity: 0.88; transform: scale(0.98); }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="container">
+  <div class="header">
+    <div class="badge">VTU Kalaburagi — Quiz Prep</div>
+    <h1>Indian <span>Sports</span> Quiz</h1>
+    <p>Preliminary Round Practice • 50 Questions • Easy–Moderate Level</p>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    cat: "Cricket",
+    q: "Who holds the record for the most Test centuries in cricket history?",
+    opts: ["Ricky Ponting","Sachin Tendulkar","Virat Kohli","Brian Lara"],
+    ans: 1,
+    exp: "Sachin Tendulkar scored 51 Test centuries — a world record no one has broken. Ricky Ponting (29) and Brian Lara (34) are far behind. Virat Kohli has 29+ Test hundreds but is still playing."
+  },
+  {
+    cat: "Cricket",
+    q: "How many players are there in a standard cricket team on the field at once?",
+    opts: ["9","11","10","12"],
+    ans: 1,
+    exp: "A cricket team has 11 players. While a team has 15 in a squad, only 11 play at a time. The fielding team has all 11 on the field; the batting team has 2 batters in."
+  },
+  {
+    cat: "Cricket",
+    q: "In cricket, how many balls are bowled in one over?",
+    opts: ["4","5","6","8"],
+    ans: 2,
+    exp: "One over consists of 6 legal deliveries. This is the standard across all formats (Test, ODI, T20). Earlier, English county cricket used 8-ball overs for a time."
+  },
+  {
+    cat: "Cricket",
+    q: "Which Indian player is known as the 'God of Cricket'?",
+    opts: ["MS Dhoni","Kapil Dev","Sourav Ganguly","Sachin Tendulkar"],
+    ans: 3,
+    exp: "Sachin Tendulkar is widely called the 'God of Cricket' due to his unmatched records and iconic status. He played 664 international matches and scored 34,357 runs across all formats."
+  },
+  {
+    cat: "Cricket",
+    q: "India won its first Cricket World Cup in which year?",
+    opts: ["1975","1979","1983","1987"],
+    ans: 2,
+    exp: "India won the 1983 Cricket World Cup under Kapil Dev's captaincy, defeating the West Indies in the final at Lord's, London. It was a massive upset since West Indies were defending champions."
+  },
+  {
+    cat: "Cricket",
+    q: "What does 'LBW' stand for in cricket?",
+    opts: ["Left Before Wicket","Leg Before Wicket","Left Bat Wide","Leg Bat Width"],
+    ans: 1,
+    exp: "LBW stands for 'Leg Before Wicket'. A batter is out LBW if the ball hits their leg/body (not the bat) and would have gone on to hit the stumps, as decided by the umpire."
+  },
+  {
+    cat: "Cricket",
+    q: "Who captained India in the 2011 ICC Cricket World Cup win?",
+    opts: ["Sourav Ganguly","Rahul Dravid","MS Dhoni","Virat Kohli"],
+    ans: 2,
+    exp: "MS Dhoni captained India to the 2011 World Cup victory at Wankhede Stadium, Mumbai. He finished the game with a famous six off Nuwan Kulasekara and India won by 6 wickets against Sri Lanka."
+  },
+  {
+    cat: "Cricket",
+    q: "Which Indian cricketer is nicknamed 'Captain Cool'?",
+    opts: ["Virat Kohli","Rohit Sharma","MS Dhoni","Yuvraj Singh"],
+    ans: 2,
+    exp: "MS Dhoni is called 'Captain Cool' because of his calm and composed demeanor even in high-pressure match situations. He is one of the most successful Indian captains in all three formats."
+  },
+  {
+    cat: "Cricket",
+    q: "How many runs is a 'duck' worth in cricket?",
+    opts: ["1","0","2","5"],
+    ans: 1,
+    exp: "A 'duck' means a batter is dismissed without scoring any runs — literally 0 runs. The term comes from the egg shape of 0, which resembles a duck's egg. A 'golden duck' means out on the very first ball."
+  },
+  {
+    cat: "Cricket",
+    q: "What is the maximum number of overs in a T20 cricket match per team?",
+    opts: ["15","25","20","30"],
+    ans: 2,
+    exp: "In T20 (Twenty20) cricket, each team bats for a maximum of 20 overs — that's 120 deliveries. It is the shortest international format and is known for fast, aggressive batting."
+  },
+  {
+    cat: "Football",
+    q: "How many players are on the field per team in a standard football (soccer) match?",
+    opts: ["10","9","12","11"],
+    ans: 3,
+    exp: "Each football team has 11 players on the field — 1 goalkeeper and 10 outfield players. A standard match is 90 minutes split into two 45-minute halves. FIFA governs the sport internationally."
+  },
+  {
+    cat: "Football",
+    q: "Which Indian footballer is known as 'The Golden Man' or 'Chhota Pelé' of Indian football?",
+    opts: ["Sunil Chhetri","I.M. Vijayan","Bhaichung Bhutia","PK Banerjee"],
+    ans: 2,
+    exp: "I.M. Vijayan, the Kerala striker, was nicknamed 'Chhota Pelé' for his incredible skill and dribbling ability. He was also called 'The Golden Man' and represented India in the 1994 Asian Games."
+  },
+  {
+    cat: "Football",
+    q: "Who is India's all-time top international football goal scorer?",
+    opts: ["Baichung Bhutia","Sunil Chhetri","I.M. Vijayan","Steven Dias"],
+    ans: 1,
+    exp: "Sunil Chhetri is India's all-time top scorer in international football. With 90+ goals, he has even surpassed Cristiano Ronaldo and Messi in international goals for a period. He retired in 2024."
+  },
+  {
+    cat: "Football",
+    q: "What is the full name of ISL in Indian football?",
+    opts: ["Indian Super League","Indian Soccer League","International Sports League","Indian Stadium League"],
+    ans: 0,
+    exp: "ISL stands for Indian Super League — India's top professional football league launched in 2014. It is franchise-based with teams like Mumbai City FC, Bengaluru FC, and Kerala Blasters."
+  },
+  {
+    cat: "Football",
+    q: "Which city's team won the first-ever ISL title in 2014?",
+    opts: ["Delhi","Chennai","Kolkata","Mumbai"],
+    ans: 2,
+    exp: "ATK (Atletico de Kolkata) won the first ISL title in 2014, defeating Kerala Blasters in the final. Kolkata is historically India's most football-crazy city and home to the famous Durand Cup."
+  },
+  {
+    cat: "Football",
+    q: "In football, what card does a referee show to send a player off the field permanently?",
+    opts: ["Blue Card","Yellow Card","Red Card","Orange Card"],
+    ans: 2,
+    exp: "A Red Card means the player is immediately sent off and cannot be replaced. If a player receives two Yellow Cards in the same match, they automatically receive a Red Card. This rule was introduced at the 1970 FIFA World Cup."
+  },
+  {
+    cat: "Football",
+    q: "What is the duration of extra time added in a knockout football match if the scores are level?",
+    opts: ["2×10 min","2×15 min","1×30 min","2×20 min"],
+    ans: 1,
+    exp: "Extra time in football consists of two periods of 15 minutes each (30 minutes total). If the match is still tied after extra time, it goes to a penalty shootout to determine the winner."
+  },
+  {
+    cat: "Kabaddi",
+    q: "What is the national sport of the Kabaddi World Cup? Which country has won it the most?",
+    opts: ["Bangladesh","Pakistan","Iran","India"],
+    ans: 3,
+    exp: "India has dominated the Kabaddi World Cup, winning every edition since its inception in 2004 — both men's and women's. Kabaddi is an indigenous Indian sport and India is unbeaten at the international level."
+  },
+  {
+    cat: "Kabaddi",
+    q: "In Kabaddi, what must the raider continuously do while in the opponent's half?",
+    opts: ["Shout 'Kabaddi'","Clap hands","Hold breath","Touch the line"],
+    ans: 0,
+    exp: "The raider must chant 'Kabaddi' continuously without taking a breath while in the opponent's half. This proves the raid is done in one single breath. If they stop chanting, the raid is declared over."
+  },
+  {
+    cat: "Kabaddi",
+    q: "How many players does each team have on the field in a Kabaddi match?",
+    opts: ["6","5","8","7"],
+    ans: 3,
+    exp: "Each Kabaddi team has 7 players on the field at a time from a squad of 12. The game is played on a rectangular court divided into two halves. Pro Kabaddi League (PKL) in India follows this rule."
+  },
+  {
+    cat: "Kabaddi",
+    q: "Which team has won the most Pro Kabaddi League (PKL) titles?",
+    opts: ["Patna Pirates","Jaipur Pink Panthers","Bengaluru Bulls","Puneri Paltan"],
+    ans: 0,
+    exp: "Patna Pirates hold the record for most PKL titles with 3 consecutive championships (Seasons 3, 4, and 5). PKL was launched in 2014 and has made kabaddi a massive spectator sport in India."
+  },
+  {
+    cat: "Kabaddi",
+    q: "What happens in Kabaddi when all 7 players of a team are out?",
+    opts: ["Match ends","Super Raid","All Out — opponent gets bonus 2 points","Free Raid"],
+    ans: 2,
+    exp: "When all 7 players of a team are out, it is called an 'All Out'. The opposing team gets all the points plus 2 bonus points. Eliminated players can be revived as opponents are tagged out."
+  },
+  {
+    cat: "Hockey",
+    q: "What is the national sport of India?",
+    opts: ["Cricket","Kabaddi","Field Hockey","Badminton"],
+    ans: 2,
+    exp: "Field Hockey is the national sport of India. India dominated Olympic hockey from 1928 to 1980, winning 8 gold medals. The team recently won a bronze medal at the 2020 Tokyo Olympics after a 41-year gap."
+  },
+  {
+    cat: "Hockey",
+    q: "India won how many Olympic gold medals in field hockey?",
+    opts: ["5","6","8","10"],
+    ans: 2,
+    exp: "India has won 8 Olympic gold medals in field hockey — the most by any nation. These came from 1928 (Amsterdam) to 1980 (Moscow). The legendary Dhyan Chand led three of these victories."
+  },
+  {
+    cat: "Hockey",
+    q: "Who is known as the 'Wizard of Hockey' in India?",
+    opts: ["Dhanraj Pillay","Dhyan Chand","Udham Singh","Roop Singh"],
+    ans: 1,
+    exp: "Major Dhyan Chand is called the 'Wizard of Hockey' or the 'Hockey Wizard' for his extraordinary stickwork and goal-scoring ability. He scored over 570 goals in his career and his birthday (29 August) is celebrated as National Sports Day."
+  },
+  {
+    cat: "Hockey",
+    q: "How many players are on the field per side in field hockey?",
+    opts: ["9","11","10","12"],
+    ans: 1,
+    exp: "Field hockey is played with 11 players per side — 1 goalkeeper and 10 outfield players. A full match consists of four quarters of 15 minutes each (60 minutes total). The stick must have a curved end."
+  },
+  {
+    cat: "Badminton",
+    q: "Who became the first Indian to win an Olympic gold medal in Badminton?",
+    opts: ["Saina Nehwal","PV Sindhu","Nisha Millet","Jwala Gutta"],
+    ans: 1,
+    exp: "PV Sindhu won the Olympic gold medal at the 2020 Tokyo Olympics in badminton — becoming the first Indian woman to win two Olympic medals. Saina Nehwal had earlier won bronze at the 2012 London Olympics."
+  },
+  {
+    cat: "Badminton",
+    q: "What is the maximum number of points in a standard badminton game?",
+    opts: ["15","25","21","30"],
+    ans: 2,
+    exp: "A standard badminton game is played to 21 points, best of 3 games. If tied at 20-20, play continues until one side leads by 2 points. The maximum score in one game is 30 points (if tied at 29-29)."
+  },
+  {
+    cat: "Badminton",
+    q: "What is the name of the shuttle (projectile) used in badminton called?",
+    opts: ["Birdie or Shuttlecock","Puck","Feather Ball","Shuttle Disk"],
+    ans: 0,
+    exp: "The projectile in badminton is called a shuttlecock (also called a 'birdie'). It is made of 16 goose feathers fixed into a cork base. Synthetic shuttles are also used in recreational play."
+  },
+  {
+    cat: "Badminton",
+    q: "Saina Nehwal belongs to which Indian state?",
+    opts: ["Telangana","Haryana","Karnataka","Andhra Pradesh"],
+    ans: 1,
+    exp: "Saina Nehwal was born in Hisar, Haryana. She became the first Indian to win an Olympic medal in Badminton (bronze at 2012 London Olympics) and rose to World No.1 ranking in 2015."
+  },
+  {
+    cat: "Wrestling",
+    q: "Who was the first Indian to win a gold medal in wrestling at the Olympics?",
+    opts: ["Yogeshwar Dutt","KD Jadhav","Sushil Kumar","Bajrang Punia"],
+    ans: 1,
+    exp: "KD Jadhav (Khashaba Dadasaheb Jadhav) won a bronze medal at the 1952 Helsinki Olympics — making him India's first individual Olympic medalist in wrestling. Sushil Kumar won two Olympic medals (2008 and 2012)."
+  },
+  {
+    cat: "Athletics",
+    q: "Who became the first Indian to win an individual Olympic gold medal?",
+    opts: ["Leander Paes","Abhinav Bindra","Rajyavardhan Singh Rathore","PT Usha"],
+    ans: 1,
+    exp: "Abhinav Bindra won India's first and only individual Olympic gold medal in the 10m air rifle event at the 2008 Beijing Olympics. This was also India's first individual gold since 1952 (KD Jadhav's bronze was India's first individual medal)."
+  },
+  {
+    cat: "Athletics",
+    q: "Neeraj Chopra won an Olympic gold at Tokyo 2020 in which event?",
+    opts: ["Shot Put","Hammer Throw","Javelin Throw","Discus Throw"],
+    ans: 2,
+    exp: "Neeraj Chopra threw the javelin 87.58 metres to win India's first-ever gold medal in athletics at the Tokyo 2020 Olympics. He later won a silver at the Paris 2024 Olympics, cementing his status as India's greatest track and field athlete."
+  },
+  {
+    cat: "Cricket",
+    q: "Which format of cricket lasts up to 5 days?",
+    opts: ["T20","ODI","Test Cricket","T10"],
+    ans: 2,
+    exp: "Test Cricket is the longest format, lasting up to 5 days with each team batting twice. It is considered the most prestigious format. India played their first Test match in 1932. Tests are played in white clothing with a red ball."
+  },
+  {
+    cat: "Cricket",
+    q: "What is the length of a cricket pitch (from wicket to wicket)?",
+    opts: ["18 yards","20.12 metres","22 yards","25 yards"],
+    ans: 2,
+    exp: "A cricket pitch is 22 yards (20.12 metres) long from wicket to wicket. The pitch width is 10 feet (3.05 m). The wickets are 28 inches (71.1 cm) tall and consist of 3 stumps and 2 bails on top."
+  },
+  {
+    cat: "Cricket",
+    q: "Who scored the first-ever double century (200+) in ODI cricket?",
+    opts: ["Sachin Tendulkar","Martin Guptill","Rohit Sharma","Chris Gayle"],
+    ans: 0,
+    exp: "Sachin Tendulkar scored 200* (not out) against South Africa in an ODI on 24 February 2010 — the first double century in ODI history. It was played in Gwalior and took 147 balls."
+  },
+  {
+    cat: "Cricket",
+    q: "In cricket, a 'hat-trick' means a bowler dismisses how many batters in consecutive deliveries?",
+    opts: ["2","5","3","4"],
+    ans: 2,
+    exp: "A hat-trick in cricket is 3 wickets in 3 consecutive balls by the same bowler. It doesn't have to be in the same over — the 3rd ball of one over and 1st two of the next still count. It's one of the rarest feats in the sport."
+  },
+  {
+    cat: "Football",
+    q: "In football, what is a 'penalty kick' awarded for?",
+    opts: ["Corner kick foul","Offside in box","Handball or foul by defender inside their own penalty area","Goalkeeper handling outside box"],
+    ans: 2,
+    exp: "A penalty kick is awarded when the defending team commits a foul or handball inside their own penalty area. The ball is placed on the penalty spot 12 yards from goal, and only the goalkeeper can defend it. It's considered the best scoring chance in football."
+  },
+  {
+    cat: "Kabaddi",
+    q: "In Kabaddi, what is a 'Super Tackle'?",
+    opts: ["Tackling the raider using only 1 or 2 defenders and stopping them","Tackling with full team of 7","A bonus point tackle","Raider scoring 3 touch points"],
+    ans: 0,
+    exp: "A Super Tackle in Pro Kabaddi occurs when a team with 3 or fewer players on the court successfully stops the raider. The defending team earns 2 points instead of 1. It is a high-risk, high-reward defensive move."
+  },
+  {
+    cat: "Cricket",
+    q: "The famous 'Desert Storm' innings in 1998 was played by which Indian cricketer in Sharjah?",
+    opts: ["Rahul Dravid","VVS Laxman","Sourav Ganguly","Sachin Tendulkar"],
+    ans: 3,
+    exp: "Sachin Tendulkar played two iconic innings of 143 and 134 in the 1998 Coca-Cola Cup in Sharjah against Australia, often called the 'Desert Storm'. These innings are considered among the greatest in ODI cricket history."
+  },
+  {
+    cat: "Cricket",
+    q: "What is the maximum number of fielders allowed outside the 30-yard circle in the last 10 overs of an ODI?",
+    opts: ["3","4","5","6"],
+    ans: 2,
+    exp: "In the final 10 overs (overs 40–50) of an ODI, a maximum of 5 fielders are allowed outside the 30-yard circle. During the Powerplay (first 10 overs), only 2 fielders can be outside. This rule affects bowling and batting strategy significantly."
+  },
+  {
+    cat: "Hockey",
+    q: "The Pro Hockey League (Hockey India League) was revived in which year after a long gap?",
+    opts: ["2020","2022","2023","2024"],
+    ans: 3,
+    exp: "The Hockey India League (HIL) was revived in 2024 after being suspended since 2017. The new edition featured franchise teams from India, with both men's and women's editions. Soorma Hockey Club won the men's title in 2024."
+  },
+  {
+    cat: "Athletics",
+    q: "PT Usha, the legendary Indian sprinter, is nicknamed what?",
+    opts: ["The Flying Sikh","Payyoli Express","Queen of the Track","The Bullet of Bangalore"],
+    ans: 1,
+    exp: "PT Usha (Pilavullakandi Thekkeparambil Usha) from Kerala is known as the 'Payyoli Express', named after her hometown. She came agonisingly close to a bronze medal at the 1984 Los Angeles Olympics, finishing 4th in the 400m hurdles by just 1/100th of a second."
+  },
+  {
+    cat: "Football",
+    q: "The famous 'Durand Cup' football tournament is held in which Indian city?",
+    opts: ["Mumbai","Kolkata","Delhi","Bengaluru"],
+    ans: 1,
+    exp: "The Durand Cup is held primarily in Kolkata and is one of the oldest football tournaments in Asia, established in 1888 during British India. It is named after Sir Mortimer Durand, the then Foreign Secretary of India."
+  },
+  {
+    cat: "Cricket",
+    q: "India's cricket team jersey color in ODI matches is primarily:",
+    opts: ["White","Green","Blue","Yellow"],
+    ans: 2,
+    exp: "India wears blue jerseys in ODI and T20 matches — often called 'Men in Blue'. The shade of blue has changed over the years, from a lighter sky-blue in the 1990s to a darker royal blue today. In Test cricket, they wear white."
+  },
+  {
+    cat: "Badminton",
+    q: "Which international badminton team event is considered the 'Olympics of Badminton'?",
+    opts: ["Thomas Cup","Uber Cup","Sudirman Cup","BWF World Championships"],
+    ans: 0,
+    exp: "The Thomas Cup (Men's) and Uber Cup (Women's) are the most prestigious team events in badminton. The Thomas Cup is sometimes called the 'Badminton World Cup'. India won the Thomas Cup for the first time ever in 2022."
+  },
+  {
+    cat: "Cricket",
+    q: "In T20 cricket, how many overs can a single bowler bowl at most?",
+    opts: ["3","5","4","6"],
+    ans: 2,
+    exp: "In T20 cricket, a single bowler can bowl a maximum of 4 overs out of the 20 available. This restriction ensures variety and prevents any one bowler from dominating. Bowling all 4 overs is called bowling a 'full quota'."
+  },
+  {
+    cat: "Wrestling",
+    q: "Bajrang Punia, the Indian wrestler, primarily competes in which weight category?",
+    opts: ["57 kg","65 kg","74 kg","86 kg"],
+    ans: 1,
+    exp: "Bajrang Punia competes in the 65 kg freestyle wrestling category. He won a bronze medal at the 2020 Tokyo Olympics and has multiple World Championship medals. He is from Khudan village in Haryana."
+  },
+  {
+    cat: "Cricket",
+    q: "Which stadium is known as the 'Home of Cricket' in India, the largest cricket stadium in the world?",
+    opts: ["Eden Gardens, Kolkata","Wankhede Stadium, Mumbai","Narendra Modi Stadium, Ahmedabad","M. Chinnaswamy Stadium, Bengaluru"],
+    ans: 2,
+    exp: "The Narendra Modi Stadium in Ahmedabad (formerly Sardar Patel Stadium / Motera) is the largest cricket stadium in the world with a seating capacity of 132,000. Eden Gardens (66,000) and Wankhede are iconic but smaller."
+  },
+  {
+    cat: "Football",
+    q: "Which Indian club has won the most I-League titles?",
+    opts: ["Mohun Bagan","East Bengal","Bengaluru FC","Dempo SC"],
+    ans: 0,
+    exp: "Mohun Bagan AC (now Mohun Bagan Super Giant) has won the most I-League titles. Founded in 1889, it is one of the oldest football clubs in Asia. Mohun Bagan and East Bengal form the famous 'Kolkata Derby' — one of Asia's biggest football rivalries."
+  },
+  {
+    cat: "Cricket",
+    q: "What does 'DRS' stand for in cricket?",
+    opts: ["Decision Review Stand","Dismissal Review System","Decision Review System","Digital Review Screen"],
+    ans: 2,
+    exp: "DRS stands for Decision Review System — a technology-based process used in cricket that allows teams to challenge on-field umpiring decisions. Each team gets 2 reviews per innings in Test cricket and 1 in limited-overs. It uses ball tracking, UltraEdge, and Hot Spot."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let userAnswers = [];
+let started = false;
+
+function getGrade(pct) {
+  if (pct >= 90) return { label: "🏆 Outstanding!", color: "#facc15" };
+  if (pct >= 75) return { label: "🥇 Excellent!", color: "#22c55e" };
+  if (pct >= 60) return { label: "🥈 Good", color: "#38bdf8" };
+  if (pct >= 40) return { label: "🥉 Average", color: "#f97316" };
+  return { label: "📚 Keep Practicing", color: "#ef4444" };
+}
+
+function render() {
+  const app = document.getElementById('app');
+
+  if (!started) {
+    app.innerHTML = `
+      <div class="start-screen">
+        <div class="icon">🏏</div>
+        <h2>Indian Sports Quiz — 50 Questions</h2>
+        <p>Prepare for the VTU Kalaburagi Quiz Competition (Preliminary Round).<br>
+        Topics: Cricket, Football, Kabaddi, Hockey, Badminton, Athletics, Wrestling.<br>
+        Each question has 4 options. After you answer, you'll get a full explanation.</p>
+        <div class="info-chips">
+          <span class="chip">🏏 Cricket</span>
+          <span class="chip">⚽ Football</span>
+          <span class="chip">🤼 Kabaddi</span>
+          <span class="chip">🏑 Hockey</span>
+          <span class="chip">🏸 Badminton</span>
+          <span class="chip">🏃 Athletics</span>
+          <span class="chip">🤺 Wrestling</span>
+          <span class="chip">50 Questions</span>
+          <span class="chip">Explanations Included</span>
+        </div>
+        <button class="btn-start" onclick="startQuiz()">Start Quiz →</button>
+      </div>`;
+    return;
+  }
+
+  if (current >= questions.length) {
+    renderSummary(app);
+    return;
+  }
+
+  const q = questions[current];
+  const optLabels = ['A','B','C','D'];
+  const pct = Math.round((current / questions.length) * 100);
+
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" style="width:${pct}%"></div>
+      </div>
+      <div class="progress-text">${current + 1} / ${questions.length}</div>
+      <div class="score-pill">Score: ${score}</div>
+    </div>
+    <div class="question-card" id="qcard">
+      <div class="q-meta">
+        <span class="q-num">Q${current + 1}</span>
+        <span class="q-cat">${q.cat}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts">
+        ${q.opts.map((o, i) => `
+          <button class="option-btn" id="opt${i}" onclick="selectAnswer(${i})">
+            <span class="opt-label">${optLabels[i]}</span>
+            <span>${o}</span>
+          </button>`).join('')}
+      </div>
+      <div id="exp-area"></div>
+      <div id="btn-area"></div>
+    </div>`;
+}
+
+function startQuiz() {
+  started = true;
+  render();
+}
+
+function selectAnswer(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const correct = q.ans;
+  const optLabels = ['A','B','C','D'];
+  const isRight = chosen === correct;
+
+  if (isRight) score++;
+  userAnswers.push({ chosen, correct, right: isRight });
+
+  // Style buttons
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById('opt' + i);
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === chosen && !isRight) btn.classList.add('wrong');
+    else btn.classList.add('highlight') && false; // just dim
+  }
+
+  // Show explanation
+  const expArea = document.getElementById('exp-area');
+  expArea.innerHTML = `
+    <div class="explanation">
+      <div class="exp-title">📖 Explanation</div>
+      <span class="correct-ans">✅ Correct Answer: ${optLabels[correct]}. ${q.opts[correct]}</span><br><br>
+      ${q.exp}
+    </div>`;
+
+  // Show next button
+  const btnArea = document.getElementById('btn-area');
+  const isLast = current === questions.length - 1;
+  btnArea.innerHTML = `<button class="btn-next" onclick="nextQuestion()">${isLast ? '🏁 See Final Score & Summary' : 'Next Question →'}</button>`;
+}
+
+function nextQuestion() {
+  current++;
+  answered = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderSummary(app) {
+  const total = questions.length;
+  const wrong = total - score;
+  const pct = Math.round((score / total) * 100);
+  const grade = getGrade(pct);
+  
+  // Category breakdown
+  const cats = {};
+  questions.forEach((q, i) => {
+    if (!cats[q.cat]) cats[q.cat] = { total: 0, right: 0 };
+    cats[q.cat].total++;
+    if (userAnswers[i] && userAnswers[i].right) cats[q.cat].right++;
+  });
+
+  const catRows = Object.entries(cats).map(([cat, d]) => {
+    const cp = Math.round((d.right / d.total) * 100);
+    const emoji = cp >= 70 ? '✅' : cp >= 40 ? '⚠️' : '❌';
+    return `<div class="breakdown-item">
+      <span class="bi-icon">${emoji}</span>
+      <span class="bi-text"><strong>${cat}</strong>: ${d.right}/${d.total} correct (${cp}%)</span>
+    </div>`;
+  }).join('');
+
+  // Wrong questions review
+  const wrongList = questions.map((q, i) => {
+    if (userAnswers[i] && !userAnswers[i].right) {
+      const optLabels = ['A','B','C','D'];
+      return `<div class="breakdown-item">
+        <span class="bi-num">${i+1}.</span>
+        <span class="bi-text">
+          <strong>${q.q}</strong><br>
+          <span style="color:var(--red);font-size:12px">Your answer: ${optLabels[userAnswers[i].chosen]}. ${q.opts[userAnswers[i].chosen]}</span><br>
+          <span style="color:var(--green);font-size:12px">Correct: ${optLabels[q.ans]}. ${q.opts[q.ans]}</span>
+        </span>
+      </div>`;
+    }
+    return '';
+  }).filter(Boolean).join('');
+
+  app.innerHTML = `
+    <div class="summary">
+      <div class="summary-header">
+        <div style="color:var(--muted);font-size:13px;margin-bottom:4px">FINAL SCORE</div>
+        <div class="big-score">${score}<span style="font-size:36px;opacity:0.5">/${total}</span></div>
+        <div class="score-label">${pct}% accuracy</div>
+        <div class="grade" style="color:${grade.color};border-color:${grade.color}">${grade.label}</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--green)">${score}</div>
+          <div class="stat-lbl">Correct</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--red)">${wrong}</div>
+          <div class="stat-lbl">Wrong</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--orange)">${pct}%</div>
+          <div class="stat-lbl">Score %</div>
+        </div>
+      </div>
+
+      <div class="breakdown-title">📊 Performance by Sport</div>
+      ${catRows}
+
+      ${wrongList ? `<div class="breakdown-title" style="margin-top:24px">❌ Questions You Got Wrong</div>${wrongList}` : `<div class="breakdown-item"><span class="bi-icon">🏆</span><span class="bi-text">Perfect score — no wrong answers!</span></div>`}
+
+      <button class="btn-restart" onclick="restartQuiz()">🔄 Restart Quiz</button>
+    </div>`;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  current = 0;
+  score = 0;
+  answered = false;
+  userAnswers = [];
+  started = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
